@@ -92,16 +92,13 @@ const API_BASE = 'http://127.0.0.1:5000/api/v1';
   async function getProfiles() {
     const dataDiv = document.getElementById('data');
     try {
-        // After OAuth redirect completes, extract token from the page
-        const token = document.querySelector('code').textContent; // Or parse from HTML
-
-        // Then use it in API calls:
+        // Use credentials: 'include' to send HTTP-only cookies automatically
         const res = await fetch('http://127.0.0.1:5000/api/v1/profiles', {
             method: 'GET',
+            credentials: 'include',
             headers: {
                 'Accept': 'application/json',
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
+                'Content-Type': 'application/json'
             }
         });
 
